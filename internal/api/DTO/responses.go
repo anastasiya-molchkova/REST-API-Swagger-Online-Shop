@@ -6,14 +6,21 @@ import (
 	"github.com/google/uuid"
 )
 
+type AddressResponse struct {
+	ID      uuid.UUID `json:"id"`
+	Country string    `json:"country"`
+	City    string    `json:"city"`
+	Street  string    `json:"street"`
+}
+
 type ClientResponse struct {
-	ID               uuid.UUID  `json:"id"`
-	Name             string     `json:"name"`
-	Surname          string     `json:"surname"`
-	Birthday         *time.Time `json:"birthday,omitempty"`
-	Gender           *string    `json:"gender,omitempty"`
-	RegistrationDate time.Time  `json:"registration_date"`
-	AddressID        *uuid.UUID `json:"address_id,omitempty"`
+	ID               uuid.UUID `json:"id"`
+	Name             string    `json:"name"`
+	Surname          string    `json:"surname"`
+	Birthday         time.Time `json:"birthday,omitempty"`
+	Gender           string    `json:"gender,omitempty"`
+	RegistrationDate time.Time `json:"registration_date,omitempty"`
+	Address          string    `json:"address,omitempty"`
 }
 
 type ClientsResponse struct {
@@ -21,14 +28,25 @@ type ClientsResponse struct {
 	Total   int              `json:"total"`
 }
 
+type SupplierResponse struct {
+	ID          uuid.UUID `json:"id"`
+	Name        string    `json:"name"`
+	Address     string    `json:"address,omitempty"`
+	PhoneNumber string    `json:"phone_number"`
+}
+
+type SuppliersResponse struct {
+	Suppliers []SupplierResponse `json:"suppliers"`
+}
+
 type ProductResponse struct {
-	ID             uuid.UUID  `json:"id"`
-	Name           string     `json:"name"`
-	CategoryID     *uuid.UUID `json:"category_id,omitempty"`
-	Price          float64    `json:"price"`
-	AvailableStock int        `json:"available_stock"`
-	LastUpdateDate *time.Time `json:"last_update_date,omitempty"`
-	SupplierID     *uuid.UUID `json:"supplier_id,omitempty"`
+	ID             uuid.UUID `json:"id"`
+	Name           string    `json:"name"`
+	Category       string    `json:"category,omitempty"`
+	Price          float64   `json:"price"`
+	AvailableStock int       `json:"available_stock"`
+	LastUpdateDate time.Time `json:"last_update_date,omitempty"`
+	Supplier       string    `json:"supplier,omitempty"`
 }
 
 type ProductsResponse struct {
@@ -36,21 +54,9 @@ type ProductsResponse struct {
 }
 
 type ImageResponse struct {
-	ID        uuid.UUID `json:"id"`
-	ProductID uuid.UUID `json:"product_id"`
+	ID uuid.UUID `json:"id"`
 }
 
 type ImagesResponse struct {
 	Images []ImageResponse `json:"images"`
-}
-
-type SupplierResponse struct {
-	ID          uuid.UUID  `json:"id"`
-	Name        string     `json:"name"`
-	AddressID   *uuid.UUID `json:"address_id,omitempty"`
-	PhoneNumber string     `json:"phone_number"`
-}
-
-type SuppliersResponse struct {
-	Suppliers []SupplierResponse `json:"suppliers"`
 }
