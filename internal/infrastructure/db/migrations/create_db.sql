@@ -1,6 +1,12 @@
 -- sudo -u postgres psql
+-- В КАМПУСЕ:
+-- psql -U postgres
+
 -- CREATE DATABASE online_shop;
+
+-- проверить, что появилась:
 -- \l
+
 -- \q
 
 SELECT * FROM supplier;

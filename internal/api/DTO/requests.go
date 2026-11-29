@@ -6,51 +6,51 @@ import (
 	"github.com/google/uuid"
 )
 
-type CreateAddressRequest struct {
-	Country string `json:"country" validate:"required,max=60"`
-	City    string `json:"city" validate:"required,max=60"`
-	Street  string `json:"street" validate:"required"`
+type AddressRequest struct {
+	Country string `json:"country" example:"Россия"`
+	City    string `json:"city" example:"Москва"`
+	Street  string `json:"street" example:"ул. Тверская, д. 1"`
 }
 
 type CreateClientRequest struct {
-	Name      string    `json:"name" validate:"required,max=50"`
-	Surname   string    `json:"surname" validate:"max=50"`
-	Birthday  time.Time `json:"birthday,omitempty"`
-	Gender    string    `json:"gender,omitempty" validate:"omitempty,oneof=male female"`
-	AddressID uuid.UUID `json:"address_id,omitempty"`
-}
-
-type CreateSupplierRequest struct {
-	Name        string    `json:"name" validate:"required"`
-	AddressID   uuid.UUID `json:"address_id,omitempty"`
-	PhoneNumber string    `json:"phone_number" validate:"required"`
+	ClientName    string         `json:"client_name" example:"Иван"`
+	ClientSurname string         `json:"client_surname" example:"Иванов"`
+	Birthday      time.Time      `json:"birthday,omitempty" example:"1990-05-15T00:00:00Z"`
+	Gender        string         `json:"gender,omitempty" example:"male"`
+	Address       AddressRequest `json:"address"`
 }
 
 type UpdateClientAddressRequest struct {
-	AddressID uuid.UUID `json:"address_id" validate:"required"`
+	Address AddressRequest `json:"address"`
+}
+
+type CreateSupplierRequest struct {
+	Name        string         `json:"name" example:"ООО Поставщик"`
+	Address     AddressRequest `json:"address"`
+	PhoneNumber string         `json:"phone_number" example:"+79991234567"`
 }
 
 type UpdateSupplierAddressRequest struct {
-	AddressID uuid.UUID `json:"address_id" validate:"required"`
+	Address AddressRequest `json:"address"`
 }
 
 type CreateProductRequest struct {
-	Name           string    `json:"name" validate:"required"`
-	CategoryID     uuid.UUID `json:"category_id,omitempty"`
-	Price          float64   `json:"price" validate:"gte=0"`
-	AvailableStock int       `json:"available_stock" validate:"gte=0"`
-	LastUpdateDate time.Time `json:"last_update_date,omitempty"`
-	SupplierID     uuid.UUID `json:"supplier_id,omitempty"`
+	Name           string    `json:"name" example:"Пылесос Roborock 50"`
+	CategoryID     uuid.UUID `json:"category_id,omitempty" example:"550e8400-e29b-41d4-a716-446655440000"`
+	Price          float64   `json:"price" example:"29999.99"`
+	AvailableStock int       `json:"available_stock" example:"50"`
+	SupplierID     uuid.UUID `json:"supplier_id,omitempty" example:"550e8400-e29b-41d4-a716-446655440001"`
 }
 
-type DecreaseStockRequest struct {
-	Quantity int `json:"quantity" validate:"required,gt=0"`
+type DecreaseProductStockRequest struct {
+	Amount int `json:"amount" example:"5"`
 }
 
-// type CreateImageRequest struct {
-// 	ProductID uuid.UUID `json:"product_id" validate:"required"`
-// }
+type AddProductImageRequest struct {
+	ProductID uuid.UUID `json:"product_id" example:"550e8400-e29b-41d4-a716-446655440002"`
+	Image     []byte    `json:"image" example:"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="`
+}
 
-// type UpdateImageRequest struct {
-// 	ImageID uuid.UUID `json:"image_id" validate:"required"`
-// }
+type UpdateImageRequest struct {
+	Image []byte `json:"image" example:"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="`
+}

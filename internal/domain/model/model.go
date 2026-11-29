@@ -53,12 +53,12 @@ type Image struct {
 	Content []byte
 }
 
-// type Category struct {
-// 	ID   uuid.UUID
-// 	Name string
-// }
+type Category struct {
+	ID   uuid.UUID
+	Name string
+}
 
-// type ProductImages struct {
-// 	ProductID uuid.UUID
-// 	ImageID   uuid.UUID
-// }
+type ProductImages struct {
+	ProductID uuid.UUID
+	ImageID   uuid.UUID
+}
