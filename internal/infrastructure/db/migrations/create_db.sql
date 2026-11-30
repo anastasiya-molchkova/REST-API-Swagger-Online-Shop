@@ -11,5 +11,6 @@
 
 SELECT * FROM supplier;
 SELECT * FROM product;
+SELECT * FROM category;
 SELECT * FROM client;
 SELECT * FROM address;

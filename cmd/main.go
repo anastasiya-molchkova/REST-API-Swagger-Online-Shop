@@ -26,7 +26,7 @@ func main() {
 
 	dsn := os.Getenv("DATABASE_URL")
 	if dsn == "" {
-		dsn = "postgres://postgres:postgres@localhost:5432/online_shop?sslmode=disable"
+		dsn = "postgres://beedlesh:qwerty@localhost:5432/online_shop?sslmode=disable"
 	}
 
 	port := os.Getenv("PORT")

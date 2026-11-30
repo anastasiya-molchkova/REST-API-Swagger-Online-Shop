@@ -8,8 +8,8 @@ import (
 
 type AddressRequest struct {
 	Country string `json:"country" example:"Россия"`
-	City    string `json:"city" example:"Москва"`
-	Street  string `json:"street" example:"ул. Тверская, д. 1"`
+	City    string `json:"city" example:"Пятигорск"`
+	Street  string `json:"street" example:"ул. Курортная, д. 1"`
 }
 
 type CreateClientRequest struct {
@@ -36,7 +36,7 @@ type UpdateSupplierAddressRequest struct {
 
 type CreateProductRequest struct {
 	Name           string    `json:"name" example:"Пылесос Roborock 50"`
-	CategoryID     uuid.UUID `json:"category_id,omitempty" example:"550e8400-e29b-41d4-a716-446655440000"`
+	CategoryID     uuid.UUID `json:"category_id,omitempty" example:"6cf9a31a-d67f-4d9a-9872-caf93fd8940c"`
 	Price          float64   `json:"price" example:"29999.99"`
 	AvailableStock int       `json:"available_stock" example:"50"`
 	SupplierID     uuid.UUID `json:"supplier_id,omitempty" example:"550e8400-e29b-41d4-a716-446655440001"`
