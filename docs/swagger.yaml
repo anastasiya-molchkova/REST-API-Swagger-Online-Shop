@@ -1,0 +1,814 @@
+basePath: /
+definitions:
+  dto.AddProductImageRequest:
+    properties:
+      image:
+        example: iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=
+        format: base64
+        type: string
+      product_id:
+        example: 550e8400-e29b-41d4-a716-446655440002
+        type: string
+    type: object
+  dto.AddressRequest:
+    properties:
+      city:
+        example: Москва
+        type: string
+      country:
+        example: Россия
+        type: string
+      street:
+        example: ул. Тверская, д. 1
+        type: string
+    type: object
+  dto.ClientResponse:
+    properties:
+      address:
+        type: string
+      birthday:
+        type: string
+      gender:
+        type: string
+      id:
+        type: string
+      name:
+        type: string
+      registration_date:
+        type: string
+      surname:
+        type: string
+    type: object
+  dto.ClientsResponse:
+    properties:
+      clients:
+        items:
+          $ref: '#/definitions/dto.ClientResponse'
+        type: array
+      total:
+        type: integer
+    type: object
+  dto.CreateClientRequest:
+    properties:
+      address:
+        $ref: '#/definitions/dto.AddressRequest'
+      birthday:
+        example: "1990-05-15T00:00:00Z"
+        type: string
+      client_name:
+        example: Иван
+        type: string
+      client_surname:
+        example: Иванов
+        type: string
+      gender:
+        example: male
+        type: string
+    type: object
+  dto.CreateProductRequest:
+    properties:
+      available_stock:
+        example: 50
+        type: integer
+      category_id:
+        example: 550e8400-e29b-41d4-a716-446655440000
+        type: string
+      name:
+        example: Пылесос Roborock 50
+        type: string
+      price:
+        example: 29999.99
+        type: number
+      supplier_id:
+        example: 550e8400-e29b-41d4-a716-446655440001
+        type: string
+    type: object
+  dto.CreateSupplierRequest:
+    properties:
+      address:
+        $ref: '#/definitions/dto.AddressRequest'
+      name:
+        example: ООО Поставщик
+        type: string
+      phone_number:
+        example: "+79991234567"
+        type: string
+    type: object
+  dto.DecreaseProductStockRequest:
+    properties:
+      amount:
+        example: 5
+        type: integer
+    type: object
+  dto.ErrorResponse:
+    properties:
+      code:
+        example: 400
+        type: integer
+      message:
+        example: некорректный формат JSON
+        type: string
+    type: object
+  dto.ImageResponse:
+    properties:
+      id:
+        type: string
+    type: object
+  dto.ProductResponse:
+    properties:
+      available_stock:
+        type: integer
+      category:
+        type: string
+      id:
+        type: string
+      last_update_date:
+        type: string
+      name:
+        type: string
+      price:
+        type: number
+      supplier:
+        type: string
+    type: object
+  dto.ProductsResponse:
+    properties:
+      products:
+        items:
+          $ref: '#/definitions/dto.ProductResponse'
+        type: array
+    type: object
+  dto.SupplierResponse:
+    properties:
+      address:
+        type: string
+      id:
+        type: string
+      name:
+        type: string
+      phone_number:
+        type: string
+    type: object
+  dto.SuppliersResponse:
+    properties:
+      suppliers:
+        items:
+          $ref: '#/definitions/dto.SupplierResponse'
+        type: array
+    type: object
+  dto.UpdateClientAddressRequest:
+    properties:
+      address:
+        $ref: '#/definitions/dto.AddressRequest'
+    type: object
+  dto.UpdateImageRequest:
+    properties:
+      image:
+        example: iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=
+        format: base64
+        type: string
+    type: object
+  dto.UpdateSupplierAddressRequest:
+    properties:
+      address:
+        $ref: '#/definitions/dto.AddressRequest'
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: REST API для управления клиентами, поставщиками, товарами и изображениями.
+  title: Online Shop REST API
+  version: "1.0"
+paths:
+  /api/v1/clients:
+    get:
+      description: Возвращает всех клиентов с опциональной пагинацией (limit и offset)
+      parameters:
+      - description: Лимит записей
+        in: query
+        name: limit
+        type: integer
+      - description: Смещение
+        in: query
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.ClientsResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      summary: Получить всех клиентов
+      tags:
+      - clients
+    post:
+      consumes:
+      - application/json
+      description: Создает нового клиента и при необходимости создает новый адрес
+        в БД
+      parameters:
+      - description: Данные нового клиента
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateClientRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/dto.ClientResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      summary: Добавить клиента
+      tags:
+      - clients
+  /api/v1/clients/{id}:
+    delete:
+      description: Удаляет клиента по его UUID
+      parameters:
+      - description: UUID клиента
+        format: uuid
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: Клиент успешно удален
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      summary: Удалить клиента
+      tags:
+      - clients
+  /api/v1/clients/{id}/address:
+    patch:
+      consumes:
+      - application/json
+      description: Находит или создает новый адрес в БД и привязывает его к клиенту
+      parameters:
+      - description: UUID клиента
+        format: uuid
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Новый адрес
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateClientAddressRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.ClientResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      summary: Изменить адрес клиента
+      tags:
+      - clients
+  /api/v1/clients/search:
+    get:
+      description: Возвращает список клиентов, подходящих под переданные имя и фамилию
+      parameters:
+      - description: Имя клиента
+        in: query
+        name: name
+        required: true
+        type: string
+      - description: Фамилия клиента
+        in: query
+        name: surname
+        required: true
+        type: string
+      - description: Лимит записей
+        in: query
+        name: limit
+        type: integer
+      - description: Смещение
+        in: query
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.ClientsResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      summary: Поиск клиентов по имени и фамилии
+      tags:
+      - clients
+  /api/v1/images:
+    post:
+      consumes:
+      - application/json
+      description: Загружает изображение (массив байт в base64) и привязывает его
+        к товару
+      parameters:
+      - description: ID товара и байты изображения
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/dto.AddProductImageRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/dto.ImageResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      summary: Добавить изображение товара
+      tags:
+      - images
+  /api/v1/images/{id}:
+    delete:
+      description: Удаляет изображение по его UUID
+      parameters:
+      - description: UUID изображения
+        format: uuid
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: Изображение успешно удалено
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      summary: Удалить изображение
+      tags:
+      - images
+    get:
+      description: Возвращает бинарный файл изображения по его UUID для автоматической
+        загрузки
+      parameters:
+      - description: UUID изображения
+        format: uuid
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/octet-stream
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: file
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      summary: Скачать изображение по ID
+      tags:
+      - images
+    put:
+      consumes:
+      - application/json
+      description: Заменяет содержимое существующего изображения по его UUID
+      parameters:
+      - description: UUID изображения
+        format: uuid
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Новые байты изображения
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateImageRequest'
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: Изображение успешно обновлено
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      summary: Изменить изображение
+      tags:
+      - images
+  /api/v1/products:
+    get:
+      description: Возвращает список всех товаров, у которых остаток больше нуля
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.ProductsResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      summary: Получить все доступные товары
+      tags:
+      - products
+    post:
+      consumes:
+      - application/json
+      description: Создает новый товар в каталоге
+      parameters:
+      - description: Данные нового товара
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateProductRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/dto.ProductResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      summary: Добавить товар
+      tags:
+      - products
+  /api/v1/products/{id}:
+    delete:
+      description: Удаляет товар по его UUID
+      parameters:
+      - description: UUID товара
+        format: uuid
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: Товар успешно удален
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      summary: Удалить товар
+      tags:
+      - products
+    get:
+      description: Возвращает подробную информацию о товаре по его UUID
+      parameters:
+      - description: UUID товара
+        format: uuid
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.ProductResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      summary: Получить товар по ID
+      tags:
+      - products
+  /api/v1/products/{id}/image:
+    get:
+      description: Возвращает бинарный файл первого изображения товара для автоматической
+        загрузки
+      parameters:
+      - description: UUID товара
+        format: uuid
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/octet-stream
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: file
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      summary: Скачать изображение товара
+      tags:
+      - images
+  /api/v1/products/{id}/stock:
+    patch:
+      consumes:
+      - application/json
+      description: Уменьшает доступный остаток товара на складе на указанное количество
+      parameters:
+      - description: UUID товара
+        format: uuid
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Количество для списания
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/dto.DecreaseProductStockRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.ProductResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      summary: Уменьшить количество товара
+      tags:
+      - products
+  /api/v1/suppliers:
+    get:
+      description: Возвращает список всех поставщиков
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.SuppliersResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      summary: Получить всех поставщиков
+      tags:
+      - suppliers
+    post:
+      consumes:
+      - application/json
+      description: Создает нового поставщика и привязывает его к адресу
+      parameters:
+      - description: Данные нового поставщика
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateSupplierRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/dto.SupplierResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      summary: Добавить поставщика
+      tags:
+      - suppliers
+  /api/v1/suppliers/{id}:
+    delete:
+      description: Удаляет поставщика по его UUID
+      parameters:
+      - description: UUID поставщика
+        format: uuid
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: Поставщик успешно удален
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      summary: Удалить поставщика
+      tags:
+      - suppliers
+    get:
+      description: Возвращает информацию о поставщике по его UUID
+      parameters:
+      - description: UUID поставщика
+        format: uuid
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.SupplierResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      summary: Получить поставщика по ID
+      tags:
+      - suppliers
+  /api/v1/suppliers/{id}/address:
+    patch:
+      consumes:
+      - application/json
+      description: Находит или создает новый адрес в БД и обновляет адрес поставщика
+      parameters:
+      - description: UUID поставщика
+        format: uuid
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Новый адрес
+        in: body
+        name: input
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateSupplierAddressRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.SupplierResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      summary: Изменить адрес поставщика
+      tags:
+      - suppliers
+swagger: "2.0"

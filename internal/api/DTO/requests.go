@@ -48,9 +48,9 @@ type DecreaseProductStockRequest struct {
 
 type AddProductImageRequest struct {
 	ProductID uuid.UUID `json:"product_id" example:"550e8400-e29b-41d4-a716-446655440002"`
-	Image     []byte    `json:"image" example:"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="`
+	Image     []byte    `json:"image" swaggertype:"string" format:"base64" example:"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="`
 }
 
 type UpdateImageRequest struct {
-	Image []byte `json:"image" example:"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="`
+	Image []byte `json:"image" swaggertype:"string" format:"base64" example:"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="`
 }
